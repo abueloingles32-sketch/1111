@@ -1,0 +1,516 @@
+/* --- Paleta de colores "Neon Cyberpunk" --- */
+:root {
+    --color-fondo: #0a0a0a;           /* Negro muy oscuro */
+    --color-principal: #1f1f1f;       /* Gris oscuro para contenedores */
+    --color-secundario: #2c2c2c;      /* Gris un poco más claro para elementos */
+    --color-neon-verde: #00ff00;      /* Verde neón brillante */
+    --color-neon-azul: #00ffff;       /* Azul cian neón */
+    --color-neon-rosa: #ff00ff;       /* Magenta neón */
+    --color-texto: #e0e0e0;           /* Gris claro para el texto principal */
+    --color-sombra: rgba(0, 255, 255, 0.5); /* Sombra de neón */
+    --fuente-titulo: 'Press Start 2P', cursive;
+    --fuente-texto: 'Roboto Mono', monospace;
+}
+
+/* --- Estilos Generales --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fuente-texto);
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-texto);
+}
+
+/* --- Encabezado --- */
+.header {
+    background-color: var(--color-principal);
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--color-neon-verde);
+    box-shadow: 0 0 15px var(--color-neon-verde);
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.logo h1 {
+    font-family: var(--fuente-titulo);
+    font-size: 2rem;
+    color: var(--color-neon-verde);
+    text-shadow: 0 0 10px var(--color-neon-verde);
+}
+
+.buscador {
+    display: flex;
+    position: relative;
+    width: 300px;
+}
+
+.buscador input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background-color: var(--color-secundario);
+    border: 2px solid var(--color-neon-azul);
+    border-radius: 50px;
+    color: var(--color-neon-azul);
+    font-family: var(--fuente-texto);
+    outline: none;
+    box-shadow: 0 0 5px var(--color-neon-azul);
+    transition: box-shadow 0.3s ease;
+}
+
+.buscador input:focus {
+    box-shadow: 0 0 15px var(--color-neon-azul);
+}
+
+.buscador button {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0.5rem;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.buscador button i {
+    color: var(--color-neon-azul);
+    font-size: 1.2rem;
+}
+
+.user-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.user-actions a {
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    font-family: var(--fuente-texto);
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 5px var(--color-neon-azul);
+}
+
+.btn-registro {
+    background-color: var(--color-neon-azul);
+    color: var(--color-fondo);
+    border: 2px solid var(--color-neon-azul);
+}
+
+.btn-registro:hover {
+    background-color: transparent;
+    color: var(--color-neon-azul);
+    box-shadow: 0 0 15px var(--color-neon-azul);
+}
+
+.btn-login {
+    background-color: transparent;
+    color: var(--color-neon-rosa);
+    border: 2px solid var(--color-neon-rosa);
+    box-shadow: 0 0 5px var(--color-neon-rosa);
+}
+
+.btn-login:hover {
+    background-color: var(--color-neon-rosa);
+    color: var(--color-fondo);
+    box-shadow: 0 0 15px var(--color-neon-rosa);
+}
+
+.btn-admin {
+    background-color: var(--color-neon-verde);
+    color: var(--color-fondo);
+    border: 2px solid var(--color-neon-verde);
+    padding: 0.75rem 1rem;
+    font-size: 1.2rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-admin:hover {
+    background-color: transparent;
+    color: var(--color-neon-verde);
+    box-shadow: 0 0 15px var(--color-neon-verde);
+}
+
+
+/* --- Contenido Principal --- */
+.main-content {
+    display: flex;
+}
+
+/* --- Menú Lateral --- */
+.sidebar {
+    width: 280px;
+    background-color: var(--color-principal);
+    padding: 2rem;
+    min-height: 100vh;
+    border-right: 2px solid var(--color-neon-rosa);
+}
+
+.categorias h2 {
+    font-family: var(--fuente-titulo);
+    color: var(--color-neon-rosa);
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px var(--color-neon-rosa);
+}
+
+.categorias ul {
+    list-style: none;
+}
+
+.categorias li {
+    margin-bottom: 1.25rem;
+}
+
+.categorias a {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    border-radius: 10px;
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.categorias a:hover {
+    background-color: var(--color-secundario);
+    color: var(--color-neon-azul);
+    border-color: var(--color-neon-azul);
+    box-shadow: 0 0 10px var(--color-neon-azul);
+}
+
+.categorias a i {
+    margin-right: 15px;
+    font-size: 1.2rem;
+    color: var(--color-neon-rosa);
+}
+
+/* Estilo para el enlace activo en el menú lateral */
+.categorias a.active {
+    background-color: var(--color-secundario);
+    color: var(--color-neon-azul);
+    border: 1px solid var(--color-neon-azul);
+    box-shadow: 0 0 10px var(--color-neon-azul);
+}
+
+/* --- Contenedor de Juegos --- */
+.juegos-container {
+    flex-grow: 1;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+/* --- Tarjeta de Juego --- */
+.juego {
+    background-color: var(--color-principal);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--color-secundario);
+}
+
+.juego:hover {
+    transform: translateY(-15px) scale(1.05);
+    box-shadow: 0 0 25px var(--color-neon-rosa);
+}
+
+.juego img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-bottom: 2px solid var(--color-neon-rosa);
+}
+
+.juego-info {
+    padding: 1.25rem;
+}
+
+.juego-info h3 {
+    font-family: var(--fuente-titulo);
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-neon-azul);
+    text-shadow: 0 0 5px var(--color-neon-azul);
+}
+
+.juego-info p {
+    font-size: 0.9rem;
+    color: var(--color-texto);
+}
+
+/* --- Pie de Página --- */
+.footer {
+    background-color: var(--color-principal);
+    text-align: center;
+    padding: 1.5rem;
+    border-top: 2px solid var(--color-neon-verde);
+    box-shadow: 0 0 15px var(--color-neon-verde);
+}
+
+.footer p {
+    font-family: var(--fuente-texto);
+    color: var(--color-neon-verde);
+    text-shadow: 0 0 5px var(--color-neon-verde);
+}
+
+/* --- Estilos para el Panel de Administración --- */
+.admin-body {
+    background-color: var(--color-fondo);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.admin-content {
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+    gap: 2rem;
+}
+
+.admin-form-container, .admin-list-container {
+    background-color: var(--color-principal);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 2px solid var(--color-neon-rosa);
+    width: 100%;
+    max-width: 600px;
+}
+
+.admin-form-container h2, .admin-list-container h3 {
+    font-family: var(--fuente-titulo);
+    color: var(--color-neon-verde);
+    text-shadow: 0 0 10px var(--color-neon-verde);
+    margin-bottom: 1.5rem;
+}
+
+.juego-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.juego-form label {
+    font-family: var(--fuente-texto);
+    color: var(--color-neon-azul);
+}
+
+.juego-form input, .juego-form select {
+    padding: 0.75rem;
+    border: 2px solid var(--color-neon-azul);
+    background-color: var(--color-secundario);
+    color: var(--color-texto);
+    border-radius: 8px;
+    outline: none;
+    font-family: var(--fuente-texto);
+}
+
+.juego-form input:focus, .juego-form select:focus {
+    box-shadow: 0 0 10px var(--color-neon-azul);
+}
+
+#submit-btn {
+    margin-top: 1rem;
+}
+
+.lista-juegos-admin {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.juego-item {
+    background-color: var(--color-secundario);
+    padding: 1rem;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--color-neon-rosa);
+}
+
+.juego-item span {
+    font-size: 1.1rem;
+    color: var(--color-neon-verde);
+}
+
+.juego-item .acciones {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.juego-item .acciones button {
+    padding: 0.5rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    font-size: 1rem;
+}
+
+.juego-item .acciones .btn-editar {
+    background-color: var(--color-neon-azul);
+}
+
+.juego-item .acciones .btn-eliminar {
+    background-color: var(--color-neon-rosa);
+}
+
+
+/* --- Media Queries para hacerlo responsivo --- */
+@media (max-width: 900px) {
+    .header {
+        flex-direction: column;
+        align-items: center;
+    }
+    .buscador, .user-actions {
+        width: 100%;
+        justify-content: center;
+    }
+    .user-actions {
+        margin-top: 1rem;
+    }
+    .main-content {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        border-right: none;
+        border-bottom: 2px solid var(--color-neon-rosa);
+    }
+    .categorias ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+    .juegos-container {
+        padding: 1rem;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+}
+/* --- Estilos de la página de juego (juego.html) --- */
+.juego-main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 1rem;
+    background-color: var(--color-principal);
+    border-radius: 10px;
+    box-shadow: 0 0 15px var(--color-sombra);
+    text-align: center;
+}
+
+#juego-titulo {
+    font-size: 2rem;
+    color: var(--color-neon-rosa);
+    margin-bottom: 1rem;
+}
+
+.game-container {
+    background-color: var(--color-secundario);
+    border: 2px solid var(--color-neon-verde);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+}
+
+#game-iframe {
+    width: 100%;
+    height: 600px;
+    display: block;
+}
+
+.game-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+#juego-descripcion {
+    flex: 1;
+    text-align: left;
+    margin: 0;
+    font-size: 1rem;
+    color: var(--color-texto);
+}
+
+.vote-container {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-vote, .btn-fullscreen {
+    background-color: var(--color-secundario);
+    color: var(--color-neon-azul);
+    border: 1px solid var(--color-neon-azul);
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: var(--fuente-texto);
+    transition: all 0.3s ease;
+}
+
+.btn-vote:hover {
+    background-color: var(--color-neon-azul);
+    color: var(--color-fondo);
+}
+
+.btn-fullscreen {
+    color: var(--color-neon-verde);
+    border-color: var(--color-neon-verde);
+}
+
+.btn-fullscreen:hover {
+    background-color: var(--color-neon-verde);
+    color: var(--color-fondo);
+}
+
+/* Media query para móviles */
+@media (max-width: 768px) {
+    .juego-main {
+        margin: 1rem;
+        padding: 0.5rem;
+    }
+
+    #juego-titulo {
+        font-size: 1.5rem;
+    }
+    
+    .game-actions {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    #juego-descripcion {
+        text-align: center;
+    }
+
+    .vote-container, .btn-fullscreen {
+        width: 100%;
+        justify-content: center;
+    }
+}

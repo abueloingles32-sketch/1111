@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PuroFriki - Tu Portal de Juegos Web</title>
+
+  <!-- Importamos fuentes y Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Conectamos el archivo CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ==================== CONTENEDOR DE LA PÁGINA PRINCIPAL ==================== -->
+  <div id="main-page">
+
+    <!-- ==================== ENCABEZADO ==================== -->
+    <header class="header">
+      <div class="logo">
+        <h1>PuroFriki</h1>
+      </div>
+      <div class="buscador">
+        <input type="text" placeholder="Buscar juegos...">
+        <button><i class="fas fa-search"></i></button>
+      </div>
+      <div class="user-actions">
+        <a href="#" class="btn-registro">Registro</a>
+        <a href="#" class="btn-login">Iniciar Sesión</a>
+        <a href="#" id="go-to-admin" class="btn-admin"><i class="fas fa-crown"></i></a>
+      </div>
+    </header>
+
+    <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+    <main class="main-content">
+
+      <!-- ==================== MENÚ LATERAL ==================== -->
+      <aside class="sidebar">
+        <nav class="categorias">
+          <h2>Categorías</h2>
+          <ul>
+            <li><a href="#" data-categoria="todos" class="active"><i class="fas fa-list"></i> Todos los Juegos</a></li>
+            <li><a href="#" data-categoria="nuevos"><i class="fas fa-gamepad"></i> Juegos Nuevos</a></li>
+            <li><a href="#" data-categoria="accion"><i class="fas fa-fire"></i> Acción</a></li>
+            <li><a href="#" data-categoria="aventura"><i class="fas fa-hat-cowboy"></i> Aventura</a></li>
+            <li><a href="#" data-categoria="carreras"><i class="fas fa-car-side"></i> Carreras</a></li>
+            <li><a href="#" data-categoria="logica"><i class="fas fa-brain"></i> Lógica</a></li>
+            <li><a href="#" data-categoria="deportes"><i class="fas fa-basketball-ball"></i> Deportes</a></li>
+            <li><a href="#" data-categoria="multijugador"><i class="fas fa-users"></i> Multijugador</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- ==================== SECCIÓN DE JUEGOS ==================== -->
+      <section class="juegos-container" id="juegos-container">
+        <!-- Los juegos se cargarán dinámicamente con JavaScript -->
+      </section>
+
+    </main>
+
+    <!-- ==================== PIE DE PÁGINA ==================== -->
+    <footer class="footer">
+      <p>&copy; 2025 PuroFriki. Todos los derechos reservados.</p>
+    </footer>
+
+  </div>
+
+  <!-- ==================== CONTENEDOR DEL PANEL DE ADMINISTRACIÓN ==================== -->
+  <div id="admin-page" style="display: none;">
+
+    <header class="header">
+      <div class="logo">
+        <h1>Panel Admin</h1>
+      </div>
+      <div class="user-actions">
+        <a href="#" id="go-to-main" class="btn-login"><i class="fas fa-home"></i> Volver al Inicio</a>
+      </div>
+    </header>
+
+    <main class="main-content admin-content">
+
+      <!-- Formulario para añadir/editar juegos -->
+      <section class="admin-form-container">
+        <h2>Gestión de Juegos</h2>
+        <form id="juego-form" class="juego-form">
+          <input type="hidden" id="juego-id">
+
+          <label for="juego-titulo">Título del Juego</label>
+          <input type="text" id="juego-titulo" required>
+
+          <label for="juego-descripcion">Descripción</label>
+          <input type="text" id="juego-descripcion" required>
+
+          <label for="juego-imagen">URL de la Imagen</label>
+          <input type="text" id="juego-imagen" required>
+
+          <label for="juego-categoria">Categoría</label>
+          <select id="juego-categoria" required>
+            <option value="accion">Acción</option>
+            <option value="aventura">Aventura</option>
+            <option value="carreras">Carreras</option>
+            <option value="logica">Lógica</option>
+            <option value="deportes">Deportes</option>
+            <option value="multijugador">Multijugador</option>
+          </select>
+
+          <button type="submit" id="submit-btn" class="btn-admin">Añadir Juego</button>
+        </form>
+      </section>
+
+      <!-- Lista de juegos para gestionar -->
+      <section class="admin-list-container">
+        <h3>Lista de Juegos</h3>
+        <ul id="lista-juegos-admin" class="lista-juegos-admin">
+          <!-- Los juegos se cargarán aquí con JavaScript -->
+        </ul>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Conectamos el archivo JavaScript -->
+  <script src="script.js"></script>
+</body>
+
+</html>
